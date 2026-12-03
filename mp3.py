@@ -57,22 +57,39 @@ pygame.display.set_icon(img)
 running = True
 
 
+import pygame
+
+pygame.init()
+
+# create display surface
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Scaling and Positioning")
+
+# load image
+img = pygame.image.load("9 cover.jpg").convert_alpha()
+
+# resize images
+img_small = pygame.transform.scale(img, (100, 100))
+img_large = pygame.transform.scale(img, (200, 200))
+
+running = True
 while running:
+    # fill background
+    screen.fill((255, 255, 255))
+
+    # display images at different positions
+    screen.blit(img_small, (50, 50))     
+    screen.blit(img_large, (300, 200))    
+
+    # update display
+    pygame.display.flip()
+
     for event in pygame.event.get():
-
-
         if event.type == pygame.QUIT:
             running = False
 
-    screen.fill((255, 255, 0))
-
-    
-    pygame.draw.circle(screen, (0, 0, 0), (300, 200), 75)
-
-    
-    pygame.display.update()
-
 pygame.quit()
-
-
 mp3()
+
+
+#geeksforgeeks
