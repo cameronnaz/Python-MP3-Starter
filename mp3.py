@@ -78,7 +78,7 @@ while running:
     screen.fill((255, 255, 255))
 
     # display images at different positions
-    screen.blit(img_small, (50, 50))     
+
     screen.blit(img_large, (300, 200))    
 
     # update display
@@ -87,6 +87,8 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+    pygame.mixer.music.load("nine.mp3")
+    pygame.mixer.music.play('nine.mp3')
 
 pygame.quit()
 mp3()
