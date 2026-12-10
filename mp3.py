@@ -34,23 +34,15 @@ def mp3():
                 running = False
     
     pygame.mixer.music.load()
-#delete here if necesarry 
-# Python program to change 
-# the Pygame icon
 
-# Import the library Pygame
 import pygame
 
-# Construct the GUI game
 pygame.init()
 
-# Set dimensions of game GUI
 screen = pygame.display.set_mode([600, 400])
 
-# Take image as input
 img = pygame.image.load('9 cover.jpg')
 
-# Set image as icon
 pygame.display.set_icon(img)
 
 
@@ -61,36 +53,102 @@ import pygame
 
 pygame.init()
 
-# create display surface
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Scaling and Positioning")
+pygame.display.set_caption("Playing Now")
 
-# load image
 img = pygame.image.load("9 cover.jpg").convert_alpha()
 
-# resize images
 img_small = pygame.transform.scale(img, (100, 100))
 img_large = pygame.transform.scale(img, (200, 200))
 
 running = True
 while running:
-    # fill background
     screen.fill((255, 255, 255))
 
-    # display images at different positions
-
     screen.blit(img_large, (300, 200))    
-
-    # update display
     pygame.display.flip()
+
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    pygame.mixer.music.load("nine.mp3")
-    pygame.mixer.music.play('nine.mp3')
+
+            from pygame import mixer
+
+
+
+mixer.init()
+
+mixer.music.load("song.mp3")
+
+
+mixer.music.set_volume(0.7)
+
+
+mixer.music.play()
+
+
+import sys
+
+pygame.init()
+
+res = (720,720)
+
+
+screen = pygame.display.set_mode(res)
+
+
+color = (255,255,255)
+
+
+color_light = (170,170,170)
+
+
+color_dark = (100,100,100)
+
+
+width = screen.get_width()
+
+
+height = screen.get_height()
+
+smallfont = pygame.font.SysFont('Corbel',35)
+
+text = smallfont.render('quit' , True , color)
+
+while True:
+    
+    for ev in pygame.event.get():
+        
+        if ev.type == pygame.QUIT:
+            pygame.quit()
+            
+        if ev.type == pygame.MOUSEBUTTONDOWN:
+            
+
+                pygame.quit()
+                
+    screen.fill((60,25,60))
+    
+
+    mouse = pygame.mouse.get_pos()
+
+    if width/2 <= mouse[0] <= width/2+140 and height/2 <= mouse[1] <= height/2+40:
+        pygame.draw.rect(screen,color_light,[width/2,height/2,140,40])
+        
+    else:
+        pygame.draw.rect(screen,color_dark,[width/2,height/2,140,40])
+    
+
+    screen.blit(text , (width/2+50,height/2))
+
+    pygame.display.update()
+
+    break
+
 
 pygame.quit()
+
 mp3()
 
 
