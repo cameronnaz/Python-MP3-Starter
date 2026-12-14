@@ -49,7 +49,6 @@ pygame.display.set_icon(img)
 running = True
 
 
-import pygame
 
 pygame.init()
 
@@ -73,13 +72,14 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-            from pygame import mixer
-    
-from pygame import mixer
-mixer.init()
-mixer.music.load("nine.mp3")
-mixer.music.set_volume(0.7)
-mixer.music.play()
+while True:
+    from pygame import mixer
+    mixer.init()
+    mixer.music.load("nine.mp3")
+    mixer.music.set_volume(0.7)
+    mixer.music.play()
+    break
+
 
 import sys
 
