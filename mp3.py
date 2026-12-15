@@ -20,85 +20,32 @@ admin() """
 
 
 def mp3():
+
     import pygame
-    pygame.init()
+    pygame.init
+    pygame.mixer.init()
+    pygame.display.init
 
-    pygame.display.set_mode((400, 500))
+    while True:
+        pygame.mixer.music.load('nine.mp3')
+        pygame.mixer.music.play()
+        while pygame.mixer.music.get_busy():
+            pygame.time.Clock().tick(10)
+        break
 
-
-    running = True
-    while running:
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
-    
-    pygame.mixer.music.load()
-
-import pygame
-
-pygame.init()
-
-screen = pygame.display.set_mode([600, 400])
-
-img = pygame.image.load('9 cover.jpg')
-
-pygame.display.set_icon(img)
+from PIL import Image
+with Image.open("9 cover.jpg") as im:
+    im.show()
 
 
-running = True
+import tkinter as tk
 
+window = tk.Tk()
+window.title("Mp3 Player")
+window.geometry("650x550")
 
+window.mainloop()
 
-pygame.init()
-
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Playing Now")
-
-img = pygame.image.load("9 cover.jpg").convert_alpha()
-
-img_small = pygame.transform.scale(img, (100, 100))
-img_large = pygame.transform.scale(img, (200, 200))
-
-running = True
-while running:
-    screen.fill((255, 255, 255))
-
-    screen.blit(img_large, (300, 200))    
-    pygame.display.flip()
-
-
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-
-while True:
-    from pygame import mixer
-    mixer.init()
-    mixer.music.load("nine.mp3")
-    mixer.music.set_volume(0.7)
-    mixer.music.play()
-    break
-
-
-import sys
-
-
-pygame.init()
-
-display = pygame.display.set_mode((300, 300))
-
-
-while True:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
-        if event.type == pygame.KEYDOWN:
-            print("A key has been pressed")
-    break
-
-pygame.quit()
 
 mp3()
 
