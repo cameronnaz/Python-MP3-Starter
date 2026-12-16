@@ -26,28 +26,25 @@ def mp3():
     pygame.mixer.init()
     pygame.display.init
 
-    while True:
-        pygame.mixer.music.load('nine.mp3')
-        pygame.mixer.music.play()
-        while pygame.mixer.music.get_busy():
+    pygame.mixer.music.load('nine.mp3')
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy():
             pygame.time.Clock().tick(10)
-        break
 
-from PIL import Image
-with Image.open("9 cover.jpg") as im:
-    im.show()
-
-
-import tkinter as tk
-
-window = tk.Tk()
-window.title("Mp3 Player")
-window.geometry("650x550")
-
-window.mainloop()
-
+while True:
+    import tkinter as tk
+    window = tk.Tk()
+    window.title('Mp3 player')
+    window.geometry('400x300')
+    button = tk.Button(window, text= 'Click to change to the next song', command= mp3)
+    button.pack()
+    window.mainloop()
 
 mp3()
 
 
+
+
+
 #geeksforgeeks
+#https://www.w3schools.com/python/python_tkinter_label.asp
